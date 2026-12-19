@@ -1,7 +1,7 @@
 {
   "owner": "Aron Wolfson",
   "title": "Summer 2027 Application Tracker",
-  "updated_at": "2026-12-19T18:01:33-05:00",
+  "updated_at": "2026-12-19T18:18:49-05:00",
   "overall_chance": "60-79% at least one offer (assistant estimate)",
   "applications": [
     {
@@ -423,6 +423,56 @@
       "applied_date": "2026-12-19",
       "status": "Applied",
       "chance": "3-6%"
+    },
+    {
+      "seq": 43,
+      "company": "First Resonance",
+      "role": "Product Management Intern",
+      "location": "El Segundo, CA",
+      "pay": "$30-35/hr",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "5-10%"
+    },
+    {
+      "seq": 44,
+      "company": "Impulse Space",
+      "role": "Enterprise Software Engineering Intern",
+      "location": "Redondo Beach, CA",
+      "pay": "$32/hr",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "4-8%"
+    },
+    {
+      "seq": 45,
+      "company": "Gecko",
+      "role": "Intern",
+      "location": "New York, NY",
+      "pay": "Not stated",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "3-6%"
+    },
+    {
+      "seq": 46,
+      "company": "Beli",
+      "role": "Intern",
+      "location": "New York, NY",
+      "pay": "Not stated",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "3-6%"
+    },
+    {
+      "seq": 47,
+      "company": "Match Group",
+      "role": "Intern",
+      "location": "Los Angeles, CA",
+      "pay": "Not stated",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "2-5%"
     }
   ]
 }
