@@ -1,0 +1,368 @@
+{
+  "owner": "Aron Wolfson",
+  "title": "Summer 2027 Application Tracker",
+  "updated_at": "2026-12-19T16:42:00-05:00",
+  "overall_chance": "60-79% at least one offer (assistant estimate)",
+  "applications": [
+    {
+      "seq": 1,
+      "company": "T-Mobile",
+      "role": "Software Engineering Intern",
+      "location": "Atlanta, GA",
+      "pay": "$27-50/hr",
+      "applied_date": "2026-12-14",
+      "status": "Applied",
+      "chance": "5-15%"
+    },
+    {
+      "seq": 2,
+      "company": "Ramp",
+      "role": "Software Engineering Intern",
+      "location": "New York, NY",
+      "pay": "$12,500/mo + housing",
+      "applied_date": "2026-12-15",
+      "status": "Applied",
+      "chance": "2-5%"
+    },
+    {
+      "seq": 3,
+      "company": "ServiceNow",
+      "role": "AI Engineering Associate SWE Intern",
+      "location": "West Palm Beach, FL",
+      "pay": "$55.56/hr",
+      "applied_date": "2026-12-15",
+      "status": "Applied",
+      "chance": "5-10%"
+    },
+    {
+      "seq": 4,
+      "company": "Salesforce",
+      "role": "Futureforce SWE Intern",
+      "location": "New York / Atlanta / Indianapolis",
+      "pay": "$43-52/hr",
+      "applied_date": "2026-12-15",
+      "status": "Applied",
+      "chance": "3-7%"
+    },
+    {
+      "seq": 5,
+      "company": "Aravolta",
+      "role": "Engineering Intern",
+      "location": "Remote US / San Francisco, CA",
+      "pay": "$4K-15K/mo",
+      "applied_date": "2026-12-15",
+      "status": "Applied",
+      "chance": "5-12%"
+    },
+    {
+      "seq": 6,
+      "company": "SEO Career",
+      "role": "Career Program - Technology",
+      "location": "Not stated",
+      "pay": "Not stated",
+      "applied_date": "2026-12-15",
+      "status": "Applied",
+      "chance": "4-8%"
+    },
+    {
+      "seq": 7,
+      "company": "SpaceX",
+      "role": "Engineering Intern - Vehicle",
+      "location": "Cape Canaveral, FL",
+      "pay": "$28/hr",
+      "applied_date": "2026-12-15",
+      "status": "Applied",
+      "chance": "3-6%"
+    },
+    {
+      "seq": 8,
+      "company": "Carnival Corporation",
+      "role": "Casino Marketing Analytics & AI Automation Intern",
+      "location": "Miami/Doral, FL",
+      "pay": "Not stated",
+      "applied_date": "2026-12-15",
+      "status": "Under Consideration",
+      "chance": "8-15%"
+    },
+    {
+      "seq": 9,
+      "company": "Two Sigma",
+      "role": "Software Engineering Intern",
+      "location": "New York, NY",
+      "pay": "$4,325/week",
+      "applied_date": "2026-12-17",
+      "status": "Applied",
+      "chance": "1-2%"
+    },
+    {
+      "seq": 10,
+      "company": "Flatiron Institute",
+      "role": "NeuroRSE Intern",
+      "location": "Manhattan, NY",
+      "pay": "$20-28/hr + travel/housing/meals",
+      "applied_date": "2026-12-17",
+      "status": "Applied",
+      "chance": "4-8%"
+    },
+    {
+      "seq": 11,
+      "company": "Princess Cruises",
+      "role": "eCommerce Product Intern",
+      "location": "Fort Lauderdale, FL",
+      "pay": "Competitive hourly (unstated)",
+      "applied_date": "2026-12-18",
+      "status": "Under Consideration",
+      "chance": "5-10%"
+    },
+    {
+      "seq": 12,
+      "company": "L3Harris",
+      "role": "Software Engineering Intern",
+      "location": "Melbourne, FL",
+      "pay": "Not stated",
+      "applied_date": "2026-12-18",
+      "status": "Applied",
+      "chance": "3-6%"
+    },
+    {
+      "seq": 13,
+      "company": "Jane Street",
+      "role": "First-Year Trading and Technology Program",
+      "location": "New York, NY",
+      "pay": "Travel/housing/meals",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "15-25%"
+    },
+    {
+      "seq": 14,
+      "company": "Citadel",
+      "role": "Software Engineering Intern",
+      "location": "Miami, FL / New York, NY",
+      "pay": "$4,500-5,800/week",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "1-2%"
+    },
+    {
+      "seq": 15,
+      "company": "Jane Street",
+      "role": "Software Engineering Intern",
+      "location": "New York, NY",
+      "pay": "Not stated",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "1-2%"
+    },
+    {
+      "seq": 16,
+      "company": "JEA",
+      "role": "Information Security Intern",
+      "location": "Jacksonville, FL",
+      "pay": "Paid (unstated)",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "10-18%"
+    },
+    {
+      "seq": 17,
+      "company": "SpaceX",
+      "role": "Software Engineering Intern",
+      "location": "Cape Canaveral, FL",
+      "pay": "$30/hr",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "3-6%"
+    },
+    {
+      "seq": 18,
+      "company": "Ramp",
+      "role": "Backend Engineering Intern",
+      "location": "New York, NY",
+      "pay": "$12,500/month + housing",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "2-5%"
+    },
+    {
+      "seq": 19,
+      "company": "Stripe",
+      "role": "Software Engineering Intern",
+      "location": "New York, NY",
+      "pay": "$123,500 annualized prorated",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "1-3%"
+    },
+    {
+      "seq": 20,
+      "company": "Tower Research",
+      "role": "Quantitative Developer Intern",
+      "location": "New York, NY / Chicago, IL",
+      "pay": "$3,500-5,700/week + housing",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "1-2%"
+    },
+    {
+      "seq": 21,
+      "company": "Hudson River Trading",
+      "role": "Software Engineering Intern",
+      "location": "New York, NY",
+      "pay": "$5,800/week",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "1-2%"
+    },
+    {
+      "seq": 22,
+      "company": "D. E. Shaw",
+      "role": "Software Engineering Intern",
+      "location": "New York, NY",
+      "pay": "$25,000/month + $25,000 sign-on",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "0-1%"
+    },
+    {
+      "seq": 23,
+      "company": "Figma",
+      "role": "Software Engineering Intern",
+      "location": "New York, NY",
+      "pay": "$55/hr",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "2-4%"
+    },
+    {
+      "seq": 24,
+      "company": "Quadrillion Labs",
+      "role": "Software Engineering Intern",
+      "location": "New York, NY",
+      "pay": "$4,000-6,000/week",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "5-10%"
+    },
+    {
+      "seq": 25,
+      "company": "Winklevoss Capital",
+      "role": "Software Engineering Intern",
+      "location": "New York, NY",
+      "pay": "$50/hr",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "2-4%"
+    },
+    {
+      "seq": 26,
+      "company": "Chariot",
+      "role": "Technical Intern",
+      "location": "New York, NY",
+      "pay": "$6,000 flat (10 weeks)",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "3-6%"
+    },
+    {
+      "seq": 27,
+      "company": "Fanatics",
+      "role": "Collectibles Product Management Intern",
+      "location": "New York, NY",
+      "pay": "$27/hr",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "3-6%"
+    },
+    {
+      "seq": 28,
+      "company": "Fanatics",
+      "role": "People Intelligence Intern",
+      "location": "New York, NY",
+      "pay": "$27/hr",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "3-6%"
+    },
+    {
+      "seq": 29,
+      "company": "Northrop Grumman",
+      "role": "Embedded Software Engineering Intern",
+      "location": "Buffalo, NY",
+      "pay": "$19.50-35.50/hr",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "4-8%"
+    },
+    {
+      "seq": 30,
+      "company": "FedEx",
+      "role": "Engineering Intern",
+      "location": "Orlando, FL",
+      "pay": "$25/hr + housing/relocation",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "8-14%"
+    },
+    {
+      "seq": 31,
+      "company": "Addepar",
+      "role": "Software Engineering Intern",
+      "location": "New York, NY",
+      "pay": "$48/hr",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "3-6%"
+    },
+    {
+      "seq": 32,
+      "company": "Prophet",
+      "role": "Software Engineering Intern",
+      "location": "New York, NY",
+      "pay": "$1,610/week",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "3-6%"
+    },
+    {
+      "seq": 33,
+      "company": "Keyfactor",
+      "role": "Analytics / AI Intern",
+      "location": "Remote",
+      "pay": "Not stated",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "4-8%"
+    },
+    {
+      "seq": 34,
+      "company": "Port Authority",
+      "role": "Data Intern",
+      "location": "New York, NY",
+      "pay": "$23.60/hr",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "6-10%"
+    },
+    {
+      "seq": 35,
+      "company": "Lockheed Martin",
+      "role": "Software Engineering Intern",
+      "location": "Jupiter, FL",
+      "pay": "$20.14-28.15/hr",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "4-8%"
+    },
+    {
+      "seq": 36,
+      "company": "MerQube",
+      "role": "Financial Engineering Intern",
+      "location": "New York, NY",
+      "pay": "Paid (unstated)",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "2-5%"
+    }
+  ]
+}
