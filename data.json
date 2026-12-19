@@ -1,7 +1,7 @@
 {
   "owner": "Aron Wolfson",
   "title": "Summer 2027 Application Tracker",
-  "updated_at": "2026-12-19T17:47:00-05:00",
+  "updated_at": "2026-12-19T18:01:33-05:00",
   "overall_chance": "60-79% at least one offer (assistant estimate)",
   "applications": [
     {
@@ -390,6 +390,36 @@
       "role": "Software Engineering Intern",
       "location": "Remote US",
       "pay": "$25/hr",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "3-6%"
+    },
+    {
+      "seq": 40,
+      "company": "First Resonance",
+      "role": "Software Engineering Intern - Platform",
+      "location": "El Segundo, CA",
+      "pay": "$30-35/hr",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "3-7%"
+    },
+    {
+      "seq": 41,
+      "company": "Hadrian",
+      "role": "Software Engineering Intern",
+      "location": "Los Angeles, CA",
+      "pay": "Not stated",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "3-6%"
+    },
+    {
+      "seq": 42,
+      "company": "Vital Lyfe",
+      "role": "Software Engineering Intern",
+      "location": "Torrance, CA",
+      "pay": "Not stated",
       "applied_date": "2026-12-19",
       "status": "Applied",
       "chance": "3-6%"
