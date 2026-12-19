@@ -1,1 +1,203 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Summer 2027 Application Tracker</title><style>body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}main{max-width:1100px;margin:auto;padding:24px}h1{margin-bottom:4px}.muted{color:#94a3b8}input,select{padding:10px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;margin:12px 8px 12px 0}table{width:100%;border-collapse:collapse;background:#111827}th,td{padding:10px;border-bottom:1px solid #1f2937;text-align:left;font-size:14px}th{cursor:pointer;background:#1e293b}.pill{padding:3px 8px;border-radius:999px;background:#334155}.uc{background:#065f46}@media(max-width:700px){th:nth-child(3),td:nth-child(3),th:nth-child(6),td:nth-child(6){display:none}}</style></head><body><main><h1>Summer 2027 Application Tracker</h1><p class="muted" id="meta">Loading...</p><input id="q" placeholder="Search company, role, location"><select id="status"><option value="">All statuses</option></select><table><thead><tr><th data-k="seq">#</th><th data-k="company">Company</th><th data-k="role">Role</th><th data-k="location">Location</th><th data-k="pay">Pay</th><th data-k="applied_date">Applied</th><th data-k="status">Status</th><th data-k="chance">Chance*</th></tr></thead><tbody id="rows"></tbody></table><p class="muted">*Brutally honest assistant estimate, not a published rate. Unlisted page, please do not share beyond intended viewers.</p></main><script>let apps=[],sortKey="seq",asc=true;const q=document.getElementById("q"),st=document.getElementById("status");function render(){let list=apps.filter(a=>(!st.value||a.status===st.value)&&JSON.stringify(a).toLowerCase().includes(q.value.toLowerCase()));list.sort((a,b)=>{let x=a[sortKey],y=b[sortKey];return (typeof x==="number"?x-y:String(x).localeCompare(String(y)))*(asc?1:-1)});document.getElementById("rows").innerHTML=list.map(a=>`<tr><td>${a.seq}</td><td><b>${a.company}</b></td><td>${a.role}</td><td>${a.location}</td><td>${a.pay}</td><td>${a.applied_date}</td><td><span class="pill ${a.status==="Under Consideration"?"uc":""}">${a.status}</span></td><td>${a.chance}</td></tr>`).join("")}fetch("data.json?"+Date.now()).then(r=>r.json()).then(d=>{apps=d.applications;document.getElementById("meta").textContent=`${apps.length} applications - ${d.overall_chance} - Updated ${new Date(d.updated_at).toLocaleString()}`;[...new Set(apps.map(a=>a.status))].forEach(s=>st.innerHTML+=`<option>${s}</option>`);render()});q.oninput=render;st.onchange=render;document.querySelectorAll("th").forEach(th=>th.onclick=()=>{asc=sortKey===th.dataset.k?!asc:true;sortKey=th.dataset.k;render()});</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Summer 2027 Application Tracker</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+main{max-width:1100px;margin:auto;padding:24px}
+h1{margin-bottom:4px}
+.muted{color:#94a3b8}
+input,select,button{padding:10px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;margin:12px 8px 12px 0}
+button{cursor:pointer}
+table{width:100%;border-collapse:collapse;background:#111827}
+th,td{padding:10px;border-bottom:1px solid #1f2937;text-align:left;font-size:14px}
+th{cursor:pointer;background:#1e293b;user-select:none;white-space:nowrap}
+th:hover{background:#273549}
+th .arrow{display:inline-block;min-width:1em;margin-left:4px;color:#38bdf8}
+th .arrow.inactive{color:#475569}
+th .prio{font-size:10px;vertical-align:super;color:#38bdf8}
+.pill{padding:3px 8px;border-radius:999px;background:#334155}
+.uc{background:#065f46}
+@media(max-width:700px){th:nth-child(3),td:nth-child(3),th:nth-child(6),td:nth-child(6){display:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Summer 2027 Application Tracker</h1>
+<p class="muted" id="meta">Loading...</p>
+<input id="q" placeholder="Search company, role, location">
+<select id="status"><option value="">All statuses</option></select>
+<button id="clearSort" type="button">Clear sort</button>
+<p class="muted" id="sortHint">Click headers in priority order to sort by multiple columns: the first header you click is the main sort, later headers break ties (numbered &#9650;&#185; &#9660;&#178;). Click a sorted header again to flip its direction, and a third time to remove it.</p>
+<table>
+<thead><tr>
+<th data-k="seq">#</th>
+<th data-k="company">Company</th>
+<th data-k="role">Role</th>
+<th data-k="location">Location</th>
+<th data-k="pay">Pay</th>
+<th data-k="applied_date">Applied</th>
+<th data-k="status">Status</th>
+<th data-k="chance">Chance*</th>
+</tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p class="muted">*Brutally honest assistant estimate, not a published rate. Pay sorts by approximate $/hour equivalent (ranges at midpoint; week = 40 hrs, month = 40&times;52/12 hrs, annualized = 2080 hrs, flat over its stated weeks; housing/sign-on excluded; unstated pay last). Chance sorts by range midpoint. Unlisted page, please do not share beyond intended viewers.</p>
+</main>
+<script>
+"use strict";
+/* Pure sort logic (kept DOM-free so it can be tested) */
+
+// A sort stack is [{key, dir}] in priority order: index 0 is the primary
+// sort, later entries only break ties left by earlier ones. dir is 1 (asc)
+// or -1 (desc). Clicking a new header appends it as the next tie-breaker;
+// clicking a header already in the stack flips it asc -> desc -> removed.
+function applySortClick(stack, key, userStarted) {
+  if (!userStarted) return [{key: key, dir: 1}]; // first click replaces the default # sort
+  const next = stack.map(s => ({key: s.key, dir: s.dir}));
+  const i = next.findIndex(s => s.key === key);
+  if (i === -1) next.push({key: key, dir: 1});
+  else if (next[i].dir === 1) next[i].dir = -1;
+  else next.splice(i, 1);
+  return next.length ? next : [{key: "seq", dir: 1}];
+}
+
+function numbersIn(text) {
+  const out = [];
+  const re = /([\d,]+(?:\.\d+)?)\s*([kK])?/g;
+  let m;
+  while ((m = re.exec(String(text))) !== null) {
+    out.push(parseFloat(m[1].replace(/,/g, "")) * (m[2] ? 1000 : 1));
+  }
+  return out;
+}
+
+// Approximate $/hour so mixed units sort by value, not alphabetically.
+// Only the amount before any "+" counts (housing/sign-on are not pay rate).
+// Returns null for unstated pay, which always sorts last.
+function payPerHour(pay) {
+  const s = String(pay || "");
+  const amount = s.split("+")[0].replace(/\([^)]*\)/g, ""); // drop "(10 weeks)" etc.
+  const nums = numbersIn(amount);
+  if (!nums.length) return null;
+  const value = nums.reduce((a, b) => a + b, 0) / nums.length; // range midpoint
+  if (/\/\s*(hr|hour)/i.test(s) || /hourly/i.test(s)) return value;
+  if (/\/\s*week/i.test(s)) return value / 40;
+  if (/\/\s*(mo|month)/i.test(s)) return value / (40 * 52 / 12);
+  if (/annual/i.test(s)) return value / 2080;
+  if (/flat/i.test(s)) {
+    const weeks = s.match(/(\d+)\s*weeks?/i);
+    return value / ((weeks ? parseInt(weeks[1], 10) : 10) * 40);
+  }
+  return value;
+}
+
+function chanceMidpoint(chance) {
+  const nums = numbersIn(chance);
+  if (!nums.length) return null;
+  return nums.reduce((a, b) => a + b, 0) / nums.length;
+}
+
+const STATUS_RANK = {"Applied": 1, "Under Consideration": 2, "Screen": 3, "OA": 4, "Interview": 5, "Offer": 6, "Rejected": 7, "Withdrawn": 8};
+
+// Comparable value for one column; null means "unknown, sort last".
+function sortValue(app, key) {
+  switch (key) {
+    case "seq": return app.seq;
+    case "pay": return payPerHour(app.pay);
+    case "chance": return chanceMidpoint(app.chance);
+    case "applied_date": {
+      const t = Date.parse(app.applied_date);
+      return isNaN(t) ? null : t;
+    }
+    case "status": return STATUS_RANK[app.status] != null ? STATUS_RANK[app.status] : 99;
+    default: return app[key] == null ? "" : String(app[key]);
+  }
+}
+
+function compareByStack(a, b, stack) {
+  for (const {key, dir} of stack) {
+    const x = sortValue(a, key), y = sortValue(b, key);
+    if (x === null && y === null) continue;
+    if (x === null) return 1;  // unknowns last in both directions
+    if (y === null) return -1;
+    const c = (typeof x === "number" && typeof y === "number")
+      ? x - y
+      : String(x).localeCompare(String(y), undefined, {numeric: true, sensitivity: "base"});
+    if (c !== 0) return c * dir;
+  }
+  return a.seq - b.seq; // stable final tie-break
+}
+
+/* DOM */
+let apps = [];
+let sortStack = [{key: "seq", dir: 1}];
+let userStarted = false;
+const q = document.getElementById("q"), st = document.getElementById("status");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function paintHeaders() {
+  document.querySelectorAll("th").forEach(th => {
+    const label = th.dataset.label || (th.dataset.label = th.textContent);
+    const i = sortStack.findIndex(s => s.key === th.dataset.k);
+    let arrow;
+    if (i === -1) {
+      arrow = '<span class="arrow inactive" aria-hidden="true">&#8597;</span>';
+      th.removeAttribute("aria-sort");
+    } else {
+      const asc = sortStack[i].dir === 1;
+      arrow = '<span class="arrow" aria-hidden="true">' + (asc ? "&#9650;" : "&#9660;") + "</span>"
+        + (sortStack.length > 1 ? '<span class="prio">' + (i + 1) + "</span>" : "");
+      if (i === 0) th.setAttribute("aria-sort", asc ? "ascending" : "descending");
+      else th.removeAttribute("aria-sort");
+    }
+    th.innerHTML = esc(label) + arrow;
+    th.title = i === -1
+      ? "Sort by " + label + (userStarted ? " (added as tie-breaker)" : "")
+      : label + ": sort priority " + (i + 1) + ", " + (sortStack[i].dir === 1 ? "ascending" : "descending") + ". Click to " + (sortStack[i].dir === 1 ? "flip to descending" : "remove");
+  });
+}
+
+function render() {
+  const needle = q.value.toLowerCase();
+  const list = apps.filter(a =>
+    (!st.value || a.status === st.value) &&
+    JSON.stringify(a).toLowerCase().includes(needle));
+  list.sort((a, b) => compareByStack(a, b, sortStack));
+  document.getElementById("rows").innerHTML = list.map(a =>
+    "<tr><td>" + a.seq + "</td><td><b>" + esc(a.company) + "</b></td><td>" + esc(a.role) +
+    "</td><td>" + esc(a.location) + "</td><td>" + esc(a.pay) + "</td><td>" + esc(a.applied_date) +
+    '</td><td><span class="pill ' + (a.status === "Under Consideration" ? "uc" : "") + '">' + esc(a.status) +
+    "</span></td><td>" + esc(a.chance) + "</td></tr>").join("");
+  paintHeaders();
+}
+
+fetch("data.json?" + Date.now()).then(r => r.json()).then(d => {
+  apps = d.applications;
+  document.getElementById("meta").textContent =
+    apps.length + " applications - " + d.overall_chance + " - Updated " + new Date(d.updated_at).toLocaleString();
+  [...new Set(apps.map(a => a.status))].forEach(s => {
+    const o = document.createElement("option");
+    o.textContent = s;
+    st.appendChild(o);
+  });
+  render();
+});
+q.oninput = render;
+st.onchange = render;
+document.querySelectorAll("th").forEach(th => th.onclick = () => {
+  sortStack = applySortClick(sortStack, th.dataset.k, userStarted);
+  userStarted = true;
+  render();
+});
+document.getElementById("clearSort").onclick = () => {
+  sortStack = [{key: "seq", dir: 1}];
+  userStarted = false;
+  render();
+};
+</script>
+</body>
+</html>
