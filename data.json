@@ -1,7 +1,7 @@
 {
   "owner": "Aron Wolfson",
   "title": "Summer 2027 Application Tracker",
-  "updated_at": "2026-12-19T16:42:00-05:00",
+  "updated_at": "2026-12-19T17:47:00-05:00",
   "overall_chance": "60-79% at least one offer (assistant estimate)",
   "applications": [
     {
@@ -363,6 +363,36 @@
       "applied_date": "2026-12-19",
       "status": "Applied",
       "chance": "2-5%"
+    },
+    {
+      "seq": 37,
+      "company": "Syska Hennessy",
+      "role": "Software Developer Intern",
+      "location": "New York, NY",
+      "pay": "Not stated",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "4-8%"
+    },
+    {
+      "seq": 38,
+      "company": "Empire State Realty",
+      "role": "Network Intern",
+      "location": "New York, NY",
+      "pay": "Not stated",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "4-8%"
+    },
+    {
+      "seq": 39,
+      "company": "OpenSesame",
+      "role": "Software Engineering Intern",
+      "location": "Remote US",
+      "pay": "$25/hr",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "3-6%"
     }
   ]
 }
