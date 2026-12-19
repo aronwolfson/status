@@ -15,12 +15,14 @@ button{cursor:pointer}
 table{width:100%;border-collapse:collapse;background:#111827}
 th,td{padding:10px;border-bottom:1px solid #1f2937;text-align:left;font-size:14px}
 th{cursor:pointer;background:#1e293b;user-select:none;white-space:nowrap}
-th:hover{background:#273549}
+th:hover,th:focus{background:#273549;outline:2px solid #38bdf8;outline-offset:-2px}
+th.sorted{background:#164e63}
 th .arrow{display:inline-block;min-width:1em;margin-left:4px;color:#38bdf8}
 th .arrow.inactive{color:#475569}
 th .prio{font-size:10px;vertical-align:super;color:#38bdf8}
 .pill{padding:3px 8px;border-radius:999px;background:#334155}
 .uc{background:#065f46}
+.empty td{text-align:center;color:#94a3b8;padding:24px}
 @media(max-width:700px){th:nth-child(3),td:nth-child(3),th:nth-child(6),td:nth-child(6){display:none}}
 </style>
 </head>
@@ -28,20 +30,20 @@ th .prio{font-size:10px;vertical-align:super;color:#38bdf8}
 <main>
 <h1>Summer 2027 Application Tracker</h1>
 <p class="muted" id="meta">Loading...</p>
-<input id="q" placeholder="Search company, role, location">
-<select id="status"><option value="">All statuses</option></select>
-<button id="clearSort" type="button">Clear sort</button>
-<p class="muted" id="sortHint">Click headers in priority order to sort by multiple columns: the first header you click is the main sort, later headers break ties (numbered &#9650;&#185; &#9660;&#178;). Click a sorted header again to flip its direction, and a third time to remove it.</p>
+<input id="q" type="search" placeholder="Search company, role, location" aria-label="Search applications">
+<select id="status" aria-label="Filter by status"><option value="">All statuses</option></select>
+<button id="clearFilters" type="button">Clear filters &amp; sort</button>
+<p class="muted"><span id="count"></span> Click a header to sort by it, click it again to reverse. Shift+click extra headers to add tie-breakers (numbered &#9650;&#185; &#9660;&#178;).</p>
 <table>
 <thead><tr>
-<th data-k="seq">#</th>
-<th data-k="company">Company</th>
-<th data-k="role">Role</th>
-<th data-k="location">Location</th>
-<th data-k="pay">Pay</th>
-<th data-k="applied_date">Applied</th>
-<th data-k="status">Status</th>
-<th data-k="chance">Chance*</th>
+<th data-k="seq" tabindex="0">#</th>
+<th data-k="company" tabindex="0">Company</th>
+<th data-k="role" tabindex="0">Role</th>
+<th data-k="location" tabindex="0">Location</th>
+<th data-k="pay" tabindex="0">Pay</th>
+<th data-k="applied_date" tabindex="0">Applied</th>
+<th data-k="status" tabindex="0">Status</th>
+<th data-k="chance" tabindex="0">Chance*</th>
 </tr></thead>
 <tbody id="rows"></tbody>
 </table>
@@ -52,11 +54,15 @@ th .prio{font-size:10px;vertical-align:super;color:#38bdf8}
 /* Pure sort logic (kept DOM-free so it can be tested) */
 
 // A sort stack is [{key, dir}] in priority order: index 0 is the primary
-// sort, later entries only break ties left by earlier ones. dir is 1 (asc)
-// or -1 (desc). Clicking a new header appends it as the next tie-breaker;
-// clicking a header already in the stack flips it asc -> desc -> removed.
-function applySortClick(stack, key, userStarted) {
-  if (!userStarted) return [{key: key, dir: 1}]; // first click replaces the default # sort
+// sort, later entries only break ties. dir is 1 (asc) or -1 (desc).
+// Plain click: the clicked header becomes THE primary sort (replacing any
+// previous stack), or flips direction if it already is the primary.
+// Shift+click: add/flip/remove that header as a tie-breaker instead.
+function applySortClick(stack, key, additive) {
+  if (!additive) {
+    if (stack.length && stack[0].key === key) return [{key: key, dir: -stack[0].dir}];
+    return [{key: key, dir: 1}];
+  }
   const next = stack.map(s => ({key: s.key, dir: s.dir}));
   const i = next.findIndex(s => s.key === key);
   if (i === -1) next.push({key: key, dir: 1});
@@ -132,70 +138,97 @@ function compareByStack(a, b, stack) {
   return a.seq - b.seq; // stable final tie-break
 }
 
+// Search matches visible field values only (never JSON keys), every word
+// in the query must appear somewhere in the row.
+function matchesSearch(app, query) {
+  const words = String(query || "").toLowerCase().trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  const haystack = [app.company, app.role, app.location, app.status, app.pay, app.chance]
+    .join(" ").toLowerCase();
+  return words.every(w => haystack.includes(w));
+}
+
 /* DOM */
 let apps = [];
 let sortStack = [{key: "seq", dir: 1}];
-let userStarted = false;
 const q = document.getElementById("q"), st = document.getElementById("status");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 function paintHeaders() {
   document.querySelectorAll("th").forEach(th => {
-    const label = th.dataset.label || (th.dataset.label = th.textContent);
+    const label = th.dataset.label || (th.dataset.label = th.textContent.trim());
     const i = sortStack.findIndex(s => s.key === th.dataset.k);
     let arrow;
     if (i === -1) {
       arrow = '<span class="arrow inactive" aria-hidden="true">&#8597;</span>';
       th.removeAttribute("aria-sort");
+      th.className = "";
     } else {
       const asc = sortStack[i].dir === 1;
       arrow = '<span class="arrow" aria-hidden="true">' + (asc ? "&#9650;" : "&#9660;") + "</span>"
         + (sortStack.length > 1 ? '<span class="prio">' + (i + 1) + "</span>" : "");
       if (i === 0) th.setAttribute("aria-sort", asc ? "ascending" : "descending");
       else th.removeAttribute("aria-sort");
+      th.className = "sorted";
     }
     th.innerHTML = esc(label) + arrow;
     th.title = i === -1
-      ? "Sort by " + label + (userStarted ? " (added as tie-breaker)" : "")
-      : label + ": sort priority " + (i + 1) + ", " + (sortStack[i].dir === 1 ? "ascending" : "descending") + ". Click to " + (sortStack[i].dir === 1 ? "flip to descending" : "remove");
+      ? "Sort by " + label + " (Shift+click to add as tie-breaker)"
+      : label + ": sort priority " + (i + 1) + ", " + (sortStack[i].dir === 1 ? "ascending" : "descending") + ". Click to reverse.";
   });
 }
 
 function render() {
-  const needle = q.value.toLowerCase();
   const list = apps.filter(a =>
-    (!st.value || a.status === st.value) &&
-    JSON.stringify(a).toLowerCase().includes(needle));
+    (!st.value || a.status === st.value) && matchesSearch(a, q.value));
   list.sort((a, b) => compareByStack(a, b, sortStack));
-  document.getElementById("rows").innerHTML = list.map(a =>
+  document.getElementById("rows").innerHTML = list.length ? list.map(a =>
     "<tr><td>" + a.seq + "</td><td><b>" + esc(a.company) + "</b></td><td>" + esc(a.role) +
     "</td><td>" + esc(a.location) + "</td><td>" + esc(a.pay) + "</td><td>" + esc(a.applied_date) +
     '</td><td><span class="pill ' + (a.status === "Under Consideration" ? "uc" : "") + '">' + esc(a.status) +
-    "</span></td><td>" + esc(a.chance) + "</td></tr>").join("");
+    "</span></td><td>" + esc(a.chance) + "</td></tr>").join("")
+    : '<tr class="empty"><td colspan="8">No applications match. Clear the search or status filter.</td></tr>';
+  document.getElementById("count").textContent =
+    "Showing " + list.length + " of " + apps.length + " applications.";
   paintHeaders();
 }
 
-fetch("data.json?" + Date.now()).then(r => r.json()).then(d => {
-  apps = d.applications;
-  document.getElementById("meta").textContent =
-    apps.length + " applications - " + d.overall_chance + " - Updated " + new Date(d.updated_at).toLocaleString();
-  [...new Set(apps.map(a => a.status))].forEach(s => {
-    const o = document.createElement("option");
-    o.textContent = s;
-    st.appendChild(o);
+fetch("data.json?" + Date.now())
+  .then(r => { if (!r.ok) throw new Error("data.json " + r.status); return r.json(); })
+  .then(d => {
+    apps = d.applications;
+    document.getElementById("meta").textContent =
+      apps.length + " applications - " + d.overall_chance + " - Updated " + new Date(d.updated_at).toLocaleString();
+    [...new Set(apps.map(a => a.status))].forEach(s => {
+      const o = document.createElement("option");
+      o.value = s;
+      o.textContent = s;
+      st.appendChild(o);
+    });
+    render();
+  })
+  .catch(err => {
+    document.getElementById("meta").textContent = "Could not load application data (" + err.message + "). Refresh to retry.";
   });
-  render();
-});
 q.oninput = render;
 st.onchange = render;
-document.querySelectorAll("th").forEach(th => th.onclick = () => {
-  sortStack = applySortClick(sortStack, th.dataset.k, userStarted);
-  userStarted = true;
-  render();
+document.querySelectorAll("th").forEach(th => {
+  th.onclick = e => {
+    sortStack = applySortClick(sortStack, th.dataset.k, !!(e && e.shiftKey));
+    render();
+  };
+  th.onkeydown = e => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      sortStack = applySortClick(sortStack, th.dataset.k, !!e.shiftKey);
+      render();
+    }
+  };
 });
-document.getElementById("clearSort").onclick = () => {
+document.getElementById("clearFilters").onclick = () => {
+  q.value = "";
+  st.value = "";
   sortStack = [{key: "seq", dir: 1}];
-  userStarted = false;
   render();
 };
 </script>
