@@ -1,8 +1,8 @@
 {
   "owner": "Aron Wolfson",
   "title": "Summer 2027 Application Tracker",
-  "updated_at": "2026-12-20T10:09:26-05:00",
-  "overall_chance": "60-79% at least one offer (assistant estimate)",
+  "updated_at": "2026-12-20T12:44:37-05:00",
+  "overall_chance": "~87% at least one offer under independence (expected 1.95; correlated screens lower true odds)",
   "applications": [
     {
       "seq": 1,
@@ -181,8 +181,8 @@
       "location": "New York, NY",
       "pay": "$12,500/month + housing",
       "applied_date": "2026-12-19",
-      "status": "Applied",
-      "chance": "2-5%"
+      "status": "OA",
+      "chance": "1-4%"
     },
     {
       "seq": 19,
