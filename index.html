@@ -21,7 +21,8 @@ th .arrow{display:inline-block;min-width:1em;margin-left:4px;color:#38bdf8}
 th .arrow.inactive{color:#475569}
 th .prio{font-size:10px;vertical-align:super;color:#38bdf8}
 .pill{padding:3px 8px;border-radius:999px;background:#334155}
-.uc{background:#065f46}
+.uc{background:#713f12;color:#fde68a;font-weight:600}
+.accepted{background:#065f46;color:#a7f3d0;font-weight:600}
 .rejected{background:#7f1d1d;color:#fecaca;font-weight:600}
 .empty td{text-align:center;color:#94a3b8;padding:24px}
 @media(max-width:700px){th:nth-child(3),td:nth-child(3),th:nth-child(6),td:nth-child(6){display:none}}
@@ -108,7 +109,7 @@ function chanceMidpoint(chance) {
   return nums.reduce((a, b) => a + b, 0) / nums.length;
 }
 
-const STATUS_RANK = {"Applied": 1, "Under Consideration": 2, "Screen": 3, "OA": 4, "Interview": 5, "Offer": 6, "Rejected": 7, "Withdrawn": 8};
+const STATUS_RANK = {"Applied": 1, "Under Consideration": 2, "Screen": 3, "OA": 4, "Interview": 5, "Offer": 6, "Accepted": 6, "Rejected": 7, "Withdrawn": 8};
 
 // Comparable value for one column; null means "unknown, sort last".
 function sortValue(app, key) {
@@ -186,7 +187,7 @@ function render() {
   document.getElementById("rows").innerHTML = list.length ? list.map(a =>
     "<tr><td>" + a.seq + "</td><td><b>" + esc(a.company) + "</b></td><td>" + esc(a.role) +
     "</td><td>" + esc(a.location) + "</td><td>" + esc(a.pay) + "</td><td>" + esc(a.applied_date) +
-    '</td><td><span class="pill ' + (a.status === "Under Consideration" ? "uc" : a.status === "Rejected" ? "rejected" : "") + '">' + esc(a.status) +
+    '</td><td><span class="pill ' + (a.status === "Under Consideration" ? "uc" : a.status === "Rejected" ? "rejected" : (a.status === "Accepted" || a.status === "Offer") ? "accepted" : "") + '">' + esc(a.status) +
     "</span></td><td>" + esc(a.chance) + "</td></tr>").join("")
     : '<tr class="empty"><td colspan="8">No applications match. Clear the search or status filter.</td></tr>';
   document.getElementById("count").textContent =
