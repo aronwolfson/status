@@ -1,7 +1,7 @@
 {
   "owner": "Aron Wolfson",
   "title": "Summer 2027 Application Tracker",
-  "updated_at": "2026-12-19T18:18:49-05:00",
+  "updated_at": "2026-12-19T20:23:28-05:00",
   "overall_chance": "60-79% at least one offer (assistant estimate)",
   "applications": [
     {
@@ -473,6 +473,16 @@
       "applied_date": "2026-12-19",
       "status": "Applied",
       "chance": "2-5%"
+    },
+    {
+      "seq": 48,
+      "company": "Voyager",
+      "role": "Software Engineering Intern",
+      "location": "El Segundo / Long Beach, CA",
+      "pay": "$23.50-30/hr",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "3-6%"
     }
   ]
 }
