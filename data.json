@@ -1,7 +1,7 @@
 {
   "owner": "Aron Wolfson",
   "title": "Summer 2027 Application Tracker",
-  "updated_at": "2026-12-19T20:23:28-05:00",
+  "updated_at": "2026-12-19T20:28:08-05:00",
   "overall_chance": "60-79% at least one offer (assistant estimate)",
   "applications": [
     {
@@ -483,6 +483,16 @@
       "applied_date": "2026-12-19",
       "status": "Applied",
       "chance": "3-6%"
+    },
+    {
+      "seq": 49,
+      "company": "Rocket Lab",
+      "role": "Flight Software Intern",
+      "location": "Long Beach, CA",
+      "pay": "$30/hr",
+      "applied_date": "2026-12-19",
+      "status": "Applied",
+      "chance": "2-5%"
     }
   ]
 }
