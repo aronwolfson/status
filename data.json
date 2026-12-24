@@ -1,8 +1,8 @@
 {
   "owner": "Aron Wolfson",
   "title": "Summer 2027 Application Tracker",
-  "updated_at": "2026-12-22T12:44:00-05:00",
-  "overall_chance": "~85% at least one offer under independence (expected 1.87; correlated screens lower true odds)",
+  "updated_at": "2026-12-23T23:44:37-05:00",
+  "overall_chance": "~85% at least one offer under independence (expected 1.83; correlated screens lower true odds)",
   "applications": [
     {
       "seq": 1,
@@ -467,12 +467,12 @@
     {
       "seq": 47,
       "company": "Match Group",
-      "role": "Intern",
+      "role": "Backend Engineer Intern (Tinder)",
       "location": "Los Angeles, CA",
       "pay": "Not stated",
       "applied_date": "2026-12-19",
-      "status": "Applied",
-      "chance": "2-5%"
+      "status": "Rejected",
+      "chance": "0%"
     },
     {
       "seq": 48,
