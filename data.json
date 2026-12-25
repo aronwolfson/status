@@ -1,8 +1,8 @@
 {
   "owner": "Aron Wolfson",
   "title": "Summer 2027 Application Tracker",
-  "updated_at": "2026-12-23T23:44:37-05:00",
-  "overall_chance": "~85% at least one offer under independence (expected 1.83; correlated screens lower true odds)",
+  "updated_at": "2026-12-25T00:14:37-05:00",
+  "overall_chance": "~86% at least one offer under independence (expected 1.90; correlated screens lower true odds)",
   "applications": [
     {
       "seq": 1,
@@ -61,8 +61,8 @@
       "location": "Not stated",
       "pay": "Not stated",
       "applied_date": "2026-12-15",
-      "status": "Applied",
-      "chance": "4-8%"
+      "status": "Under Consideration",
+      "chance": "6-12%"
     },
     {
       "seq": 7,
