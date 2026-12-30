@@ -1,8 +1,8 @@
 {
   "owner": "Aron Wolfson",
   "title": "Summer 2027 Application Tracker",
-  "updated_at": "2026-12-29T09:44:00-05:00",
-  "overall_chance": "~85% at least one offer under independence (expected 1.86; correlated screens lower true odds)",
+  "updated_at": "2026-12-29T15:44:00-05:00",
+  "overall_chance": "~85% at least one offer under independence (expected 1.82; correlated screens lower true odds)",
   "applications": [
     {
       "seq": 1,
@@ -141,8 +141,8 @@
       "location": "Miami, FL / New York, NY",
       "pay": "$4,500-5,800/week",
       "applied_date": "2026-12-19",
-      "status": "Applied",
-      "chance": "1-2%"
+      "status": "Rejected",
+      "chance": "0%"
     },
     {
       "seq": 15,
@@ -491,8 +491,8 @@
       "location": "Long Beach, CA",
       "pay": "$30/hr",
       "applied_date": "2026-12-19",
-      "status": "Applied",
-      "chance": "2-5%"
+      "status": "Rejected",
+      "chance": "0%"
     }
   ]
 }
