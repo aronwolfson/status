@@ -34,7 +34,7 @@ th .prio{font-size:10px;vertical-align:super;color:#38bdf8}
 <h1>Summer 2027 Application Tracker</h1>
 <p class="muted" id="meta">Loading...</p>
 <input id="q" type="search" placeholder="Search company, role, location" aria-label="Search applications">
-<select id="status" aria-label="Filter by status"><option value="">All statuses</option></select>
+<select id="status" aria-label="Filter by status"><option value="__live" selected>Live only (hide Rejected)</option><option value="">All statuses</option></select>
 <button id="clearFilters" type="button">Clear filters &amp; sort</button>
 <p class="muted"><span id="count"></span> Click a header to sort by it, click it again to reverse. Shift+click extra headers to add tie-breakers (numbered &#9650;&#185; &#9660;&#178;).</p>
 <table>
@@ -47,6 +47,7 @@ th .prio{font-size:10px;vertical-align:super;color:#38bdf8}
 <th data-k="applied_date" tabindex="0">Applied</th>
 <th data-k="status" tabindex="0">Status</th>
 <th data-k="chance" tabindex="0">Chance*</th>
+<th data-k="coding_risk" tabindex="0">Coding test risk</th>
 </tr></thead>
 <tbody id="rows"></tbody>
 </table>
@@ -123,6 +124,7 @@ function sortValue(app, key) {
       return isNaN(t) ? null : t;
     }
     case "status": return STATUS_RANK[app.status] != null ? STATUS_RANK[app.status] : 99;
+    case "coding_risk": return {"Low":1,"Unknown":2,"High":3}[codingRisk(app)];
     default: return app[key] == null ? "" : String(app[key]);
   }
 }
@@ -149,6 +151,14 @@ function matchesSearch(app, query) {
   const haystack = [app.company, app.role, app.location, app.status, app.pay, app.chance]
     .join(" ").toLowerCase();
   return words.every(w => haystack.includes(w));
+}
+
+function codingRisk(app) {
+  const r = (app.role + " " + app.company).toLowerCase();
+  if (app.status === "Coding Test") return "High";
+  if (/product|analytics|marketing|ecommerce|career program|data analytics|business|support|security|infrastructure|network/.test(r)) return "Low";
+  if (/software|engineering intern|swe|developer|quant|trading|backend|full stack|platform|embedded|flight software/.test(r)) return "High";
+  return "Unknown";
 }
 
 /* DOM */
@@ -183,14 +193,14 @@ function paintHeaders() {
 
 function render() {
   const list = apps.filter(a =>
-    (!st.value || a.status === st.value) && matchesSearch(a, q.value));
+    (!st.value || (st.value === "__live" ? (a.status !== "Rejected" && a.status !== "Withdrawn") : a.status === st.value)) && matchesSearch(a, q.value));
   list.sort((a, b) => compareByStack(a, b, sortStack));
   document.getElementById("rows").innerHTML = list.length ? list.map(a =>
     "<tr><td>" + a.seq + "</td><td><b>" + esc(a.company) + "</b></td><td>" + esc(a.role) +
     "</td><td>" + esc(a.location) + "</td><td>" + esc(a.pay) + "</td><td>" + esc(a.applied_date) +
     '</td><td><span class="pill ' + (a.status === "Under Consideration" ? "uc" : a.status === "Coding Test" ? "coding" : a.status === "Rejected" ? "rejected" : (a.status === "Accepted" || a.status === "Offer") ? "accepted" : "") + '">' + esc(a.status) +
-    "</span></td><td>" + esc(a.chance) + "</td></tr>").join("")
-    : '<tr class="empty"><td colspan="8">No applications match. Clear the search or status filter.</td></tr>';
+    "</span></td><td>" + esc(a.chance) + "</td><td>" + codingRisk(a) + "</td></tr>").join("")
+    : '<tr class="empty"><td colspan="9">No applications match. Clear the search or status filter.</td></tr>';
   document.getElementById("count").textContent =
     "Showing " + list.length + " of " + apps.length + " applications.";
   paintHeaders();
@@ -230,7 +240,7 @@ document.querySelectorAll("th").forEach(th => {
 });
 document.getElementById("clearFilters").onclick = () => {
   q.value = "";
-  st.value = "";
+  st.value = "__live";
   sortStack = [{key: "seq", dir: 1}];
   render();
 };
